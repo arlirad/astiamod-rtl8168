@@ -29,7 +29,7 @@ using astia::mm::dma_buffer;
 using astia::rtl8168::pci_match;
 using astia::rtl8168::rtl8168_regs;
 
-using astia::hw::pci_mmio_region;
+using astia::hw::mmio_mapping;
 
 namespace astia::rtl8168 {
     enum class device_state : u32 {
@@ -71,7 +71,7 @@ class rtl8168 final : public astia::net::netdev, public astia::dev::irqable {
 
     astia::hw::pci_device*      _pci        = nullptr;
     bool                        _bus_master = false;
-    pci_mmio_region             _bar;
+    mmio_mapping                _bar;
     rtl8168_regs                _registers;
     dma_buffer                  _descriptor_dma;
     dma_buffer                  _rx_dma;
